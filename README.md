@@ -44,7 +44,7 @@ cd shared/test && c++ -std=c++17 -I../nxzoo test_util.cpp ../nxzoo/nxzoo_util.cp
 ```
 
 - **在线更新**：读 `api.github.com/repos/<owner>/<App>/releases/latest`，找 `<App>.nro`，按 GitHub 给出的 `digest`（SHA-256）校验，退出时在 `romfsExit()` 之后替换正在运行的 NRO。HTTPS 始终校验证书。
-- **崩溃报告**：libnx 异常处理器把崩溃位置（相对 NRO 的偏移）写进 `crash_last.txt`；下次启动时连同 Atmosphère 崩溃报告（去掉内存转储）和上次日志的末尾（去掉密码、令牌、Cookie、IP 后两段）问用户是否上传。从 HOME 关闭软件不算崩溃。
+- **崩溃报告**：libnx 异常处理器把崩溃的版本（`app:` 行，对应哪个 .elf）和崩溃位置（相对 NRO 的偏移）写进 `crash_last.txt`；下次启动时连同 Atmosphère 崩溃报告（去掉内存转储）和上次日志的末尾（去掉密码、令牌、Cookie、IP 后两段）问用户是否上传。从 HOME 关闭软件不算崩溃。
 - **设置项**：`nxzoo::settingsCells()` 提供 检查更新 / 自动检查更新 / 崩溃后询问 / 项目主页。
 
 囤囤鼠的 Ultrahand 插件有自己的实现（`SaveSquirrel/switch/overlay/source/nxzoo_ovl.hpp`），同时更新插件和系统模块。
