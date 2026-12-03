@@ -85,6 +85,29 @@ DEVELOPMENT.md.
 downloads always play/open from the SD card, even when online. New page or
 playback paths must check local data first and must not hang without network.
 
+## PS Vita builds (experimental)
+
+VidFox, Comicat and NiuTV also build for the PS Vita, after wiliwili's PSV port:
+same code, `PLATFORM_PSV`, borealis' SDL2 + OpenGL ES 2 (PVR_PSP2) driver. Each app
+has `tools/build_psv.sh` (→ `build-psv/<App>.vpk`) and a section in its
+DEVELOPMENT.md.
+
+- Toolchain: `xfangfang/wiliwili_psv_builder:latest` (amd64, Rosetta on Apple
+  Silicon; a random `internal compiler error: Segmentation fault` is Rosetta, rerun).
+  It has no Rust: the Rust cores are built in `nxzoo-build` with
+  `-Zbuild-std=core,alloc --target armv7-sony-vita-newlibeabihf` first.
+- Shared packaging: `shared/psv.cmake` + `shared/psv-template.xml.in` (synced to
+  `<app>/psv/`), LiveArea images from `tools/psv_livearea.py`. Title ids:
+  VidFox NXZO00001, Comicat NXZO00002, NiuTV NXZO00003.
+- `#ifdef __PSV__` for Vita code; desktop-only code must say
+  `#if !defined(__SWITCH__) && !defined(__PSV__)` (GLFW, glad, desktop
+  screenshots). Rust: `target_os = "vita"` next to `"horizon"`.
+- Data in `ux0:data/<App>`; extended memory mode with a 220 MiB newlib heap and
+  24 MiB libc heap (the GLES driver's). The Rust cores run in low-resource mode.
+- Online update on the Vita downloads `<App>.vpk` from the release to
+  `ux0:data/<App>/` for VitaShell to install, so a release that should reach
+  Vita users needs that asset too.
+
 ## Debugging a crash on hardware
 
 - Logs: `/switch/<app>/log.txt`, previous run in `log_prev.txt`.
