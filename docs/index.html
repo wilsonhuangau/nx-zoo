@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NX Zoo · Nintendo Switch 自制软件系列</title>
+<meta name="description" content="影狐、漫猫、牛影、囤囤鼠：同一套设计的 Switch 自制软件。">
+<meta property="og:title" content="NX Zoo · Nintendo Switch 自制软件系列">
+<meta property="og:description" content="影狐、漫猫、牛影、囤囤鼠：同一套设计的 Switch 自制软件。">
+<meta name="theme-color" content="#141418">
+<link rel="icon" href="assets/savesquirrel.svg">
+<link rel="stylesheet" href="assets/site.css">
+<style>:root{--accent:#ECE8E1}</style>
+</head>
+<body id="top">
+<header class="hero wrap hub">
+  <img class="banner" src="assets/banner.png" alt="NX Zoo">
+  <p class="tagline">四款为中文用户设计的 Switch 自制软件，开源、免费、会自动更新。</p>
+  <div class="cta"><a class="btn primary" href="#apps">看看都有什么</a><a class="btn" href="https://github.com/wilsonhuangau/nx-zoo">GitHub</a></div>
+</header>
+<section id="apps" class="wrap"><div class="products">
+  <a class="product" href="https://wilsonhuangau.github.io/VidFox/" style="--accent:#E07F52">
+    <img class="shot" src="https://raw.githubusercontent.com/wilsonhuangau/VidFox/main/docs/screenshots/movies.jpg" alt="" loading="lazy">
+    <div class="meta"><img src="assets/vidfox.svg" alt="" width="56" height="56">
+      <div><h3>影狐<span>VidFox</span></h3><p>在 Switch 上看动漫、电影和电视剧</p></div></div>
+  </a>
+  <a class="product" href="https://wilsonhuangau.github.io/Comicat/" style="--accent:#A99BE0">
+    <img class="shot" src="https://raw.githubusercontent.com/wilsonhuangau/Comicat/main/docs/assets/banner.png" alt="" loading="lazy">
+    <div class="meta"><img src="assets/comicat.svg" alt="" width="56" height="56">
+      <div><h3>漫猫<span>Comicat</span></h3><p>在 Switch 上看漫画</p></div></div>
+  </a>
+  <a class="product" href="https://wilsonhuangau.github.io/NiuTV/" style="--accent:#8EAEDC">
+    <img class="shot" src="https://raw.githubusercontent.com/wilsonhuangau/NiuTV/main/docs/screenshots/home.jpg" alt="" loading="lazy">
+    <div class="meta"><img src="assets/niutv.svg" alt="" width="56" height="56">
+      <div><h3>牛影<span>NiuTV</span></h3><p>在 Switch 上看飞牛 NAS 里的电影和剧集</p></div></div>
+  </a>
+  <a class="product" href="https://wilsonhuangau.github.io/SaveSquirrel/" style="--accent:#93C2A0">
+    <img class="shot" src="https://raw.githubusercontent.com/wilsonhuangau/SaveSquirrel/main/docs/screenshots/library.jpg" alt="" loading="lazy">
+    <div class="meta"><img src="assets/savesquirrel.svg" alt="" width="56" height="56">
+      <div><h3>囤囤鼠<span>SaveSquirrel</span></h3><p>自己的 Switch 云存档，再加一个像 Steam 一样的游戏库</p></div></div>
+  </a>
+</div></section>
+<section class="wrap">
+  <h2>共同的约定</h2>
+  <div class="grid">
+    <div class="card"><h3>统一的设计</h3><p>同样的深色界面、图标体系和按键习惯，换一个软件不用重新适应。</p></div>
+    <div class="card"><h3>在线更新</h3><p>每个软件都会检查 GitHub 上的新版本，下载后校验 SHA-256 再安装。</p></div>
+    <div class="card"><h3>崩溃报告</h3><p>意外退出后可以一键上传报告，隐私信息会先被去掉，报告公开在 GitHub Issues。</p></div>
+    <div class="card"><h3>开源</h3><p>全部源码公开，许可证跟随所用的上游项目：GPL-3.0、Apache-2.0、MIT。</p></div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>本系列软件均为非官方自制软件，与任天堂及相关服务方没有任何关系。</p>
+  <p class="dim">NX Zoo · Nintendo Switch 自制软件系列 · <a href="https://wilsonhuangau.github.io/nx-zoo/">系列主页</a> · <a href="https://github.com/wilsonhuangau">GitHub</a></p>
+</footer>
+<script>// NX Zoo product pages: latest version on the download button, release notes from GitHub, lightbox.
+(function () {
+  const repo = document.body.dataset.repo;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Tiny Markdown subset for release notes: headings, bullet lists, bold, code, links.
+  function md(src) {
+    const out = [];
+    let list = false;
+    const inline = (t) => esc(t)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>');
+    for (const raw of String(src || '').split(/\r?\n/)) {
+      const line = raw.trimEnd();
+      const li = /^\s*[-*] (.*)/.exec(line);
+      if (li) { if (!list) { out.push('<ul>'); list = true; } out.push('<li>' + inline(li[1]) + '</li>'); continue; }
+      if (list) { out.push('</ul>'); list = false; }
+      const h = /^#{1,6} (.*)/.exec(line);
+      if (h) out.push('<h4>' + inline(h[1]) + '</h4>');
+      else if (line) out.push('<p>' + inline(line) + '</p>');
+    }
+    if (list) out.push('</ul>');
+    return out.join('');
+  }
+  if (repo) {
+    fetch('https://api.github.com/repos/' + repo + '/releases?per_page=5', { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((list) => {
+        const box = document.querySelector('[data-releases]');
+        const latest = document.querySelector('[data-latest]');
+        const rel = list.filter((x) => !x.draft);
+        if (latest && rel[0]) latest.textContent = rel[0].tag_name;
+        if (!box) return;
+        if (!rel.length) { box.innerHTML = '<p class="dim center">还没有发布版本。</p>'; return; }
+        box.innerHTML = rel.map((x) => '<div class="release"><h3><a href="' + x.html_url + '">' + esc(x.name || x.tag_name) + '</a><small>' +
+          esc((x.published_at || '').slice(0, 10)) + (x.prerelease ? ' · 预览版' : '') + '</small></h3><div class="body">' + md(x.body) + '</div></div>').join('');
+      })
+      .catch(() => {
+        const box = document.querySelector('[data-releases]');
+        if (box) box.innerHTML = '<p class="dim center">暂时无法读取 GitHub Releases，请查看完整更新日志。</p>';
+      });
+  }
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest('[data-zoom]');
+    if (img) {
+      const z = document.createElement('div');
+      z.className = 'zoom';
+      z.innerHTML = '<img src="' + img.src + '" alt="">';
+      z.addEventListener('click', () => z.remove());
+      document.body.appendChild(z);
+    }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.zoom').forEach((z) => z.remove()); });
+})();
+</script>
+</body>
+</html>

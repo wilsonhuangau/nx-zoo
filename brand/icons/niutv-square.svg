@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2C2C33"/><stop offset="1" stop-color="#131317"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4F1EB"/><stop offset="1" stop-color="#DAD5CC"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DBDE8"/><stop offset="1" stop-color="#6C8FC4"/>
+    </linearGradient>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#fff"/><path d="M378 548 L412 548 L412 700 L378 700 Z" fill="#000" stroke="#000" stroke-width="36" stroke-linejoin="round"/><path d="M470 548 L504 548 L504 700 L470 700 Z" fill="#000" stroke="#000" stroke-width="36" stroke-linejoin="round"/><path d="M574 556 L606 547 L648 693 L616 702 Z" fill="#000" stroke="#000" stroke-width="36" stroke-linejoin="round"/>
+    </mask>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <!-- 牛影 NiuTV -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g filter="url(#lift)">
+    <g><path d="M330 520 L186 450 L180 296 L252 392 L372 440 Z" fill="url(#accent)" stroke="url(#accent)" stroke-width="36" stroke-linejoin="round"/><path d="M652 440 L772 392 L844 296 L838 450 L694 520 Z" fill="url(#accent)" stroke="url(#accent)" stroke-width="36" stroke-linejoin="round"/></g>
+    <g mask="url(#cut)"><path d="M270 438 L754 438 L754 806 L270 806 Z" fill="url(#paper)" stroke="url(#paper)" stroke-width="36" stroke-linejoin="round"/></g>
+  </g>
+</svg>

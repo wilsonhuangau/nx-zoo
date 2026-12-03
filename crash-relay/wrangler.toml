@@ -1,0 +1,17 @@
+# NX Zoo crash relay. Deploy: npx wrangler deploy
+# Secret (never committed): npx wrangler secret put GITHUB_TOKEN
+#   fine-grained token, repository access: VidFox, Comicat, NiuTV, SaveSquirrel; permission Issues: read and write.
+name = "nxzoo-crash"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+GITHUB_OWNER = "wilsonhuangau"
+
+# 5 reports per IP per minute.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 5
+  period = 60
