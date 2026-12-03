@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>NX Zoo · Nintendo Switch 自制软件系列</b><br>
-  <a href="https://wilsonhuangau.github.io/nx-zoo/">系列主页</a>
+  <a href="https://wilsonhuangau.github.io/nx-zoo/">系列主页</a> · <a href="https://wilsonhuangau.github.io/nx-zoo/en/">English</a>
 </p>
 
 ---
@@ -25,8 +25,8 @@ NX Zoo 是四款为中文用户设计的 Switch 自制软件，使用同一套�
 | `brand/` | 图标（`tools/icons.js` 生成）：统一的超椭圆底板、石墨色背景、米白主体，每个软件一个低饱和强调色，强调色总在顶部元素上 |
 | `shared/nxzoo/` | 三个 borealis 软件共用的 C++ 模块：GitHub 在线更新（SHA-256 校验）、崩溃捕获与报告、改名后的数据迁移、桌面截图脚本 |
 | `crash-relay/` | Cloudflare Worker：接收崩溃报告，去重后在对应仓库建 GitHub Issue |
-| `docs/` | 系列主页（GitHub Pages） |
-| `site/` | 产品页模板（样式与脚本） |
+| `docs/` | 系列主页（GitHub Pages，英文版在 `docs/en/`） |
+| `site/` | 产品页模板（样式与脚本）；内容在 `tools/site-data.js`（中文）和 `tools/site-data-en.js`（英文），`node tools/site.js` 生成中英两版 |
 | `tools/` | 生成图标、横幅、产品页、模拟海报；同步共享模块；打包发布 |
 
 ## 设计

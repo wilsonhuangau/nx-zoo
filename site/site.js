@@ -1,6 +1,10 @@
 // NX Zoo product pages: latest version on the download button, release notes from GitHub, lightbox.
 (function () {
   const repo = document.body.dataset.repo;
+  const en = document.documentElement.lang === 'en';
+  const T = en
+    ? { pre: ' · pre-release', none: 'No releases yet.', fail: 'Could not load GitHub Releases right now; see the full changelog.' }
+    : { pre: ' · 预览版', none: '还没有发布版本。', fail: '暂时无法读取 GitHub Releases，请查看完整更新日志。' };
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   // Tiny Markdown subset for release notes: headings, bullet lists, bold, code, links.
   function md(src) {
@@ -31,13 +35,13 @@
         const rel = list.filter((x) => !x.draft);
         if (latest && rel[0]) latest.textContent = rel[0].tag_name;
         if (!box) return;
-        if (!rel.length) { box.innerHTML = '<p class="dim center">还没有发布版本。</p>'; return; }
+        if (!rel.length) { box.innerHTML = '<p class="dim center">' + T.none + '</p>'; return; }
         box.innerHTML = rel.map((x) => '<div class="release"><h3><a href="' + x.html_url + '">' + esc(x.name || x.tag_name) + '</a><small>' +
-          esc((x.published_at || '').slice(0, 10)) + (x.prerelease ? ' · 预览版' : '') + '</small></h3><div class="body">' + md(x.body) + '</div></div>').join('');
+          esc((x.published_at || '').slice(0, 10)) + (x.prerelease ? T.pre : '') + '</small></h3><div class="body">' + md(x.body) + '</div></div>').join('');
       })
       .catch(() => {
         const box = document.querySelector('[data-releases]');
-        if (box) box.innerHTML = '<p class="dim center">暂时无法读取 GitHub Releases，请查看完整更新日志。</p>';
+        if (box) box.innerHTML = '<p class="dim center">' + T.fail + '</p>';
       });
   }
   document.addEventListener('click', (e) => {

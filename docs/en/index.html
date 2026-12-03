@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NX Zoo · Nintendo Switch homebrew series</title>
+<meta name="description" content="VidFox, Comicat, NiuTV and SaveSquirrel: Switch homebrew apps with one shared design.">
+<meta property="og:title" content="NX Zoo · Nintendo Switch homebrew series">
+<meta property="og:description" content="VidFox, Comicat, NiuTV and SaveSquirrel: Switch homebrew apps with one shared design.">
+<meta name="theme-color" content="#141418">
+<link rel="alternate" hreflang="zh-CN" href="https://wilsonhuangau.github.io/nx-zoo/">
+<link rel="alternate" hreflang="en" href="https://wilsonhuangau.github.io/nx-zoo/en/">
+<link rel="icon" href="../assets/savesquirrel.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root{--accent:#ECE8E1}</style>
+</head>
+<body id="top">
+<header class="hero wrap hub">
+  <img class="banner" src="../assets/banner.png" alt="NX Zoo">
+  <p class="tagline">Four Switch homebrew apps, designed for Chinese-speaking users: open source, free, and self-updating.</p>
+  <div class="cta"><a class="btn primary" href="#apps">See the apps</a><a class="btn" href="https://github.com/wilsonhuangau/nx-zoo">GitHub</a><a class="btn" href="../" hreflang="zh-CN">中文</a></div>
+</header>
+<section id="apps" class="wrap"><div class="products">
+  <a class="product" href="https://wilsonhuangau.github.io/VidFox/en/" style="--accent:#E07F52">
+    <img class="shot" src="https://raw.githubusercontent.com/wilsonhuangau/VidFox/main/docs/screenshots/movies.jpg" alt="" loading="lazy">
+    <div class="meta"><img src="../assets/vidfox.svg" alt="" width="56" height="56">
+      <div><h3>VidFox<span>影狐</span></h3><p>Anime, movies and TV shows on your Switch</p></div></div>
+  </a>
+  <a class="product" href="https://wilsonhuangau.github.io/Comicat/en/" style="--accent:#A99BE0">
+    <img class="shot" src="https://raw.githubusercontent.com/wilsonhuangau/Comicat/main/docs/assets/banner.png" alt="" loading="lazy">
+    <div class="meta"><img src="../assets/comicat.svg" alt="" width="56" height="56">
+      <div><h3>Comicat<span>漫猫</span></h3><p>Read manga on your Switch</p></div></div>
+  </a>
+  <a class="product" href="https://wilsonhuangau.github.io/NiuTV/en/" style="--accent:#8EAEDC">
+    <img class="shot" src="https://raw.githubusercontent.com/wilsonhuangau/NiuTV/main/docs/screenshots/home.jpg" alt="" loading="lazy">
+    <div class="meta"><img src="../assets/niutv.svg" alt="" width="56" height="56">
+      <div><h3>NiuTV<span>牛影</span></h3><p>Watch the movies and shows on your fnOS NAS from your Switch</p></div></div>
+  </a>
+  <a class="product" href="https://wilsonhuangau.github.io/SaveSquirrel/en/" style="--accent:#93C2A0">
+    <img class="shot" src="https://raw.githubusercontent.com/wilsonhuangau/SaveSquirrel/main/docs/screenshots/library.jpg" alt="" loading="lazy">
+    <div class="meta"><img src="../assets/savesquirrel.svg" alt="" width="56" height="56">
+      <div><h3>SaveSquirrel<span>囤囤鼠</span></h3><p>Your own Switch cloud saves, plus a Steam-like game library</p></div></div>
+  </a>
+</div></section>
+<section class="wrap">
+  <h2>What they share</h2>
+  <div class="grid">
+    <div class="card"><h3>One design</h3><p>The same dark interface, icon system and button habits, so switching apps needs no relearning.</p></div>
+    <div class="card"><h3>Online update</h3><p>Every app checks GitHub for new versions and verifies SHA-256 before installing.</p></div>
+    <div class="card"><h3>Crash reports</h3><p>After an unexpected exit, upload a report with one tap; private data is removed first and reports are public in GitHub Issues.</p></div>
+    <div class="card"><h3>Open source</h3><p>All source code is public, under licenses that follow the upstream projects: GPL-3.0, Apache-2.0, MIT.</p></div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>All apps in this series are unofficial homebrew and are not affiliated with Nintendo or any related service.</p>
+  <p class="dim">NX Zoo · Nintendo Switch homebrew series · <a href="https://wilsonhuangau.github.io/nx-zoo/en/">Series home</a> · <a href="https://github.com/wilsonhuangau">GitHub</a> · <a href="../" hreflang="zh-CN">中文</a></p>
+</footer>
+<script>// NX Zoo product pages: latest version on the download button, release notes from GitHub, lightbox.
+(function () {
+  const repo = document.body.dataset.repo;
+  const en = document.documentElement.lang === 'en';
+  const T = en
+    ? { pre: ' · pre-release', none: 'No releases yet.', fail: 'Could not load GitHub Releases right now; see the full changelog.' }
+    : { pre: ' · 预览版', none: '还没有发布版本。', fail: '暂时无法读取 GitHub Releases，请查看完整更新日志。' };
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Tiny Markdown subset for release notes: headings, bullet lists, bold, code, links.
+  function md(src) {
+    const out = [];
+    let list = false;
+    const inline = (t) => esc(t)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>');
+    for (const raw of String(src || '').split(/\r?\n/)) {
+      const line = raw.trimEnd();
+      const li = /^\s*[-*] (.*)/.exec(line);
+      if (li) { if (!list) { out.push('<ul>'); list = true; } out.push('<li>' + inline(li[1]) + '</li>'); continue; }
+      if (list) { out.push('</ul>'); list = false; }
+      const h = /^#{1,6} (.*)/.exec(line);
+      if (h) out.push('<h4>' + inline(h[1]) + '</h4>');
+      else if (line) out.push('<p>' + inline(line) + '</p>');
+    }
+    if (list) out.push('</ul>');
+    return out.join('');
+  }
+  if (repo) {
+    fetch('https://api.github.com/repos/' + repo + '/releases?per_page=5', { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((list) => {
+        const box = document.querySelector('[data-releases]');
+        const latest = document.querySelector('[data-latest]');
+        const rel = list.filter((x) => !x.draft);
+        if (latest && rel[0]) latest.textContent = rel[0].tag_name;
+        if (!box) return;
+        if (!rel.length) { box.innerHTML = '<p class="dim center">' + T.none + '</p>'; return; }
+        box.innerHTML = rel.map((x) => '<div class="release"><h3><a href="' + x.html_url + '">' + esc(x.name || x.tag_name) + '</a><small>' +
+          esc((x.published_at || '').slice(0, 10)) + (x.prerelease ? T.pre : '') + '</small></h3><div class="body">' + md(x.body) + '</div></div>').join('');
+      })
+      .catch(() => {
+        const box = document.querySelector('[data-releases]');
+        if (box) box.innerHTML = '<p class="dim center">' + T.fail + '</p>';
+      });
+  }
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest('[data-zoom]');
+    if (img) {
+      const z = document.createElement('div');
+      z.className = 'zoom';
+      z.innerHTML = '<img src="' + img.src + '" alt="">';
+      z.addEventListener('click', () => z.remove());
+      document.body.appendChild(z);
+    }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.zoom').forEach((z) => z.remove()); });
+})();
+</script>
+</body>
+</html>

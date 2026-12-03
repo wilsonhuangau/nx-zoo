@@ -8,6 +8,8 @@
 <meta property="og:title" content="NX Zoo · Nintendo Switch 自制软件系列">
 <meta property="og:description" content="影狐、漫猫、牛影、囤囤鼠：同一套设计的 Switch 自制软件。">
 <meta name="theme-color" content="#141418">
+<link rel="alternate" hreflang="zh-CN" href="https://wilsonhuangau.github.io/nx-zoo/">
+<link rel="alternate" hreflang="en" href="https://wilsonhuangau.github.io/nx-zoo/en/">
 <link rel="icon" href="assets/savesquirrel.svg">
 <link rel="stylesheet" href="assets/site.css">
 <style>:root{--accent:#ECE8E1}</style>
@@ -16,7 +18,7 @@
 <header class="hero wrap hub">
   <img class="banner" src="assets/banner.png" alt="NX Zoo">
   <p class="tagline">四款为中文用户设计的 Switch 自制软件，开源、免费、会自动更新。</p>
-  <div class="cta"><a class="btn primary" href="#apps">看看都有什么</a><a class="btn" href="https://github.com/wilsonhuangau/nx-zoo">GitHub</a></div>
+  <div class="cta"><a class="btn primary" href="#apps">看看都有什么</a><a class="btn" href="https://github.com/wilsonhuangau/nx-zoo">GitHub</a><a class="btn" href="en/" hreflang="en">English</a></div>
 </header>
 <section id="apps" class="wrap"><div class="products">
   <a class="product" href="https://wilsonhuangau.github.io/VidFox/" style="--accent:#E07F52">
@@ -52,11 +54,15 @@
 
 <footer class="wrap">
   <p>本系列软件均为非官方自制软件，与任天堂及相关服务方没有任何关系。</p>
-  <p class="dim">NX Zoo · Nintendo Switch 自制软件系列 · <a href="https://wilsonhuangau.github.io/nx-zoo/">系列主页</a> · <a href="https://github.com/wilsonhuangau">GitHub</a></p>
+  <p class="dim">NX Zoo · Nintendo Switch 自制软件系列 · <a href="https://wilsonhuangau.github.io/nx-zoo/">系列主页</a> · <a href="https://github.com/wilsonhuangau">GitHub</a> · <a href="en/" hreflang="en">English</a></p>
 </footer>
 <script>// NX Zoo product pages: latest version on the download button, release notes from GitHub, lightbox.
 (function () {
   const repo = document.body.dataset.repo;
+  const en = document.documentElement.lang === 'en';
+  const T = en
+    ? { pre: ' · pre-release', none: 'No releases yet.', fail: 'Could not load GitHub Releases right now; see the full changelog.' }
+    : { pre: ' · 预览版', none: '还没有发布版本。', fail: '暂时无法读取 GitHub Releases，请查看完整更新日志。' };
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   // Tiny Markdown subset for release notes: headings, bullet lists, bold, code, links.
   function md(src) {
@@ -87,13 +93,13 @@
         const rel = list.filter((x) => !x.draft);
         if (latest && rel[0]) latest.textContent = rel[0].tag_name;
         if (!box) return;
-        if (!rel.length) { box.innerHTML = '<p class="dim center">还没有发布版本。</p>'; return; }
+        if (!rel.length) { box.innerHTML = '<p class="dim center">' + T.none + '</p>'; return; }
         box.innerHTML = rel.map((x) => '<div class="release"><h3><a href="' + x.html_url + '">' + esc(x.name || x.tag_name) + '</a><small>' +
-          esc((x.published_at || '').slice(0, 10)) + (x.prerelease ? ' · 预览版' : '') + '</small></h3><div class="body">' + md(x.body) + '</div></div>').join('');
+          esc((x.published_at || '').slice(0, 10)) + (x.prerelease ? T.pre : '') + '</small></h3><div class="body">' + md(x.body) + '</div></div>').join('');
       })
       .catch(() => {
         const box = document.querySelector('[data-releases]');
-        if (box) box.innerHTML = '<p class="dim center">暂时无法读取 GitHub Releases，请查看完整更新日志。</p>';
+        if (box) box.innerHTML = '<p class="dim center">' + T.fail + '</p>';
       });
   }
   document.addEventListener('click', (e) => {

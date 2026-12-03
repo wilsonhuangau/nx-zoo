@@ -1,5 +1,5 @@
 // Content of the NX Zoo GitHub Pages sites (one product page per app + the series page).
-// Keep in step with each app's README.md.
+// Keep in step with each app's README.md. English: site-data-en.js / README.en.md.
 const OWNER = 'wilsonhuangau';
 
 const apps = [
@@ -145,5 +145,7 @@ const apps = [
     disclaimer: '囤囤鼠只备份和同步你自己主机上的存档，不涉及任何游戏文件。与任天堂无关；使用自制系统有风险，请自行承担。',
   },
 ];
+
+require('./site-data-en')(apps);
 
 module.exports = { OWNER, apps };
